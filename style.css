@@ -1,0 +1,455 @@
+/* ================================================================
+   Déclaration des variables de couleurs de base
+================================================================ */
+
+:root {
+    --couleur-principale   : #1a5276;  
+    --couleur-secondaire   : #2980b9;  
+    --couleur-accent       : #f39c12;  
+    --couleur-texte        : #2c3e50;  
+    --couleur-fond         : #f4f6f9;  
+    --couleur-fond-gris    : #e8edf2;  
+    --couleur-blanc        : #ffffff;  
+    --couleur-bordure      : #c0d0e0;  
+
+    --police-principale    : 'roboto',sans-serif;  
+
+    --rayon-bordure        : 8px;      
+    --ombre-legere         : 0 2px 8px rgba(0, 0, 0, 0.10); 
+}
+
+
+/* ================================================================
+   2. RESET DE BASE
+   
+ ================================================================ */
+
+* {
+    margin: 0;           
+    padding: 0;          
+    box-sizing: border-box;
+}
+
+
+/* ================================================================
+   3. STYLES DU BODY
+    
+================================================================ */
+
+body {
+    font-family : var(--police-principale); 
+    color       : var(--couleur-texte);     
+    background-color : var(--couleur-fond); 
+    line-height : 1.7;  
+    font-size   : 16px; 
+}
+
+
+/* ================================================================
+   4. Les balises (h1, h2, h3) auront les styles nommé selon le nom de la balise
+   ================================================================ */
+
+h1 {
+    font-size   : 1.8rem; 
+    color       : var(--couleur-blanc);
+    margin-bottom : 4px;
+}
+
+h2 {
+    font-size     : 1.6rem;
+    color         : var(--couleur-principale);
+    margin-bottom : 12px;
+    border-left   : 4px solid var(--couleur-accent);
+    padding-left  : 10px;                           
+}
+
+h3 {
+    font-size     : 1.1rem;
+    color         : var(--couleur-secondaire);
+    margin-bottom : 8px;
+    margin-top    : 16px;
+}
+
+p {
+    margin-bottom : 12px; 
+}
+
+
+/* ================================================================
+   5. BARRE DE NAVIGATION (NAVBAR)
+   
+   ================================================================ */
+/* Style général de la NAVBAR*/
+.navbar {
+    background-color : var(--couleur-principale);
+    padding          : 16px 40px;
+    position         : sticky;   
+    top              : 0;
+    z-index          : 100;
+    display          : flex;          
+    align-items      : center;        
+    justify-content  : space-between; 
+    box-shadow       : 0 2px 8px rgba(0,0,0,0.25); 
+}
+
+
+/* S'appliquera aux h3 dans la NAVBAR*/
+.navbar-titre h3 {
+    font-size  : 0.85rem;
+    color      : #a8c8e8; 
+    font-weight: normal;
+    margin-top : 2px;
+}
+
+/* S'appliquera aux liens dans la NAVBAR*/
+.nav-liens {
+    list-style : none; 
+    display    : flex; 
+    gap        : 24px; 
+}
+
+/* s'appliquera aux balises <a> dans la navbar */
+.nav-liens a {
+    color           : var(--couleur-blanc);
+    text-decoration : none;    
+    font-size       : 0.95rem;
+    font-weight     : 500;
+    padding         : 6px 0;
+    border-bottom   : 2px solid transparent;
+    transition      : border-color 0.2s, color 0.2s;
+}
+
+/* style appliqué quand la souris passe sur la balise de lien <a> */
+.nav-liens a:hover {
+    border-bottom : 2px solid var(--couleur-accent); 
+    color         : var(--couleur-accent);
+}
+
+
+/* ================================================================
+   6. STYLE GENERAL DES SECTIONS
+   ================================================================ */
+
+   /*De façon alternée la couleur de fond des sections passera de blanc à une section et gris à la section suivante et ainsi de suite*/
+
+
+.section {          /*section avec fond blanc*/
+    padding    : 60px 80px; 
+    background : var(--couleur-blanc);
+}
+
+
+.section-grise {    /* Section avec fond gris  */
+    background : var(--couleur-fond-gris);
+}
+
+/* Section hero (Accueil) */
+.hero {
+    text-align : center;
+    padding    : 80px 80px;
+    background : linear-gradient(135deg, #eaf2fb, #ffffff);
+    
+}
+
+/* s'applique à la balise h2 de la section hero*/
+.hero h2 {
+    font-size  : 2rem;
+    border     : none;        
+    padding    : 0;
+    color      : var(--couleur-principale);
+}
+
+
+/* ================================================================
+   7.  Styles pour les vidéos et audios
+   ================================================================ */
+
+.media-bloc {
+    display      : inline-block;
+    margin       : 24px 20px;
+    text-align   : center;
+    background   : var(--couleur-fond);
+    padding      : 16px;
+    border-radius: var(--rayon-bordure);
+    box-shadow   : var(--ombre-legere);
+}
+
+.media-bloc h3 {
+    font-size  : 1rem;
+    color      : var(--couleur-texte);
+    margin-top : 0;
+}
+
+/* style de la balise <video> */
+video {
+    display      : block;  
+    border-radius: 6px;
+    margin-top   : 8px;
+    max-width    : 100%;   
+}
+
+audio {
+    display   : block;
+    margin-top: 8px;
+}
+
+
+/* ================================================================
+   8. STYLES POUR LA PARTIE COMPETENCE ET INTERETS
+================================================================ */
+
+/*Même style pour les deux bloc et des lignes li */
+
+.liste-competences,
+.liste-interets {
+    margin-left   : 24px;  
+    margin-bottom : 16px;
+}
+
+.liste-competences li,
+.liste-interets li {
+    margin-bottom : 6px;
+}
+
+
+/* ================================================================
+   9. STYLE DES BOUTON DE LA PAGE 
+   
+   ================================================================ */
+
+.bouton {
+    display         : inline-block;
+    background-color: var(--couleur-accent);     
+    color           : var(--couleur-blanc);
+    padding         : 10px 24px;                 
+    border-radius   : var(--rayon-bordure);      
+    text-decoration : none;                      
+    font-size       : 0.95rem;
+    font-weight     : 600;
+    border          : none;                      
+    cursor          : pointer;                   
+    transition      : background-color 0.2s, transform 0.1s; 
+}
+
+/* Style lorsque la souris survole le bouton */
+.bouton:hover {
+    background-color : #e67e22;        
+    transform        : translateY(-2px); 
+}
+
+/* Style du bouton effacer */
+.bouton-effacer {
+    background-color : transparent;
+    color            : var(--couleur-principale);
+    border           : 2px solid var(--couleur-principale);
+}
+
+.bouton-effacer:hover {
+    background-color : var(--couleur-principale);
+    color            : var(--couleur-blanc);
+    transform        : translateY(-2px);
+}
+
+/* Marge du bouton vc*/
+.btn-cv {
+    margin-top : 20px; 
+}
+
+
+/* ================================================================
+   10. SYTLE DES TABLEAUX
+   ================================================================ */
+
+.tableau-conteneur {
+    overflow-x : auto; 
+    margin-top : 16px;
+}
+
+.tableau {
+    width           : 100%;
+    border-collapse : collapse; 
+    font-size       : 0.93rem;
+    box-shadow      : var(--ombre-legere);
+    border-radius   : var(--rayon-bordure);
+    overflow        : hidden; 
+}
+
+/* Style du titre du tableau */
+.tableau caption {
+    font-size     : 1rem;
+    font-weight   : bold;
+    color         : var(--couleur-principale);
+    margin-bottom : 8px;
+    text-align    : left;
+}
+
+/* style des Cellules d'en-tête */
+.tableau thead th {
+    background-color : var(--couleur-principale);
+    color            : var(--couleur-blanc);
+    padding          : 12px 16px;
+    text-align       : left;
+    font-weight      : 600;
+    letter-spacing   : 0.03em; 
+}
+
+/* style des cellules du tableau correspondant à la balise <td> */
+.tableau tbody td {
+    padding       : 11px 16px;
+    border-bottom : 1px solid var(--couleur-bordure); 
+    vertical-align: top;
+}
+
+/* Couleur alternée des lignes paires et impaires*/
+.tableau tbody tr:nth-child(even) {
+    background-color : #f0f5fb;
+}
+
+/* couleur que prend la ligne au survol de la souris */
+.tableau tbody tr:hover {
+    background-color : #ddeeff;
+    transition       : background-color 0.15s;
+}
+
+/* Style du bas de tableau / Ligne totaux */
+.tableau tfoot td {
+    background-color : var(--couleur-fond-gris);
+    padding          : 10px 16px;
+    font-weight      : bold;
+    color            : var(--couleur-texte);
+    font-size        : 0.88rem;
+}
+
+/* style des Liens dans les tableaux "Voir projet" */
+.tableau a {
+    color           : var(--couleur-secondaire);
+    text-decoration : none;
+    font-weight     : 500;
+}
+
+.tableau a:hover {
+    text-decoration : underline;
+    color           : var(--couleur-principale);
+}
+
+
+/* ================================================================
+   STYLE DU FORMULAIRE DE CONTACT
+================================================================ */
+
+.formulaire {
+    margin-top : 24px;
+    max-width  : 520px; /* 
+}
+
+/* Style du cadre autour du formulaire de saisie */
+.fieldset-form {
+    border        : 2px solid var(--couleur-bordure);
+    border-radius : var(--rayon-bordure);
+    padding       : 24px;
+    background    : var(--couleur-blanc);
+}
+
+/* Style de la legende */
+.fieldset-form legend {
+    font-weight : 600;
+    color       : var(--couleur-principale);
+    padding     : 0 8px; 
+    font-size   : 1rem;
+}
+
+/* Style des champs de saisie */
+.champ {
+    display       : flex;         
+    flex-direction: column;       
+    margin-bottom : 14px;
+}
+
+/* Style du libellé des champs*/
+.champ label {
+    font-size     : 0.9rem;
+    font-weight   : 500;
+    margin-bottom : 4px; 
+    color         : var(--couleur-texte);
+}
+
+/* Style du champs select */
+.champ input,
+.champ select {
+    padding       : 9px 12px;
+    border        : 1.5px solid var(--couleur-bordure);
+    border-radius : 6px;
+    font-size     : 0.95rem;
+    font-family   : var(--police-principale);
+    color         : var(--couleur-texte);
+    background    : var(--couleur-fond);
+    
+    
+    transition    : border-color 0.2s, box-shadow 0.2s;
+}
+
+/* style quand le champ a le focus*/
+.champ input:focus,
+.champ select:focus {
+    border-color : var(--couleur-secondaire);
+    box-shadow   : 0 0 0 3px rgba(41, 128, 185, 0.15); 
+    outline      : none; 
+}
+
+/* Style initial des deux boutons Envoyer / EffacerBoutons  */
+.boutons-form {
+    display : flex;
+    gap     : 12px; 
+    margin-top: 8px;
+}
+
+
+/* ================================================================
+   Style du footer
+================================================================ */
+
+.footer {
+    background-color : var(--couleur-principale);
+    color            : #a8c8e8;   /* Bleu clair */
+    text-align       : center;
+    padding          : 20px 40px;
+    font-size        : 0.88rem;
+}
+
+
+/* ================================================================
+   Style quand nous passons ausx petits écran
+        - RESPONSIVE —  
+================================================================ */
+
+@media (max-width: 768px) {
+
+    /* Style de La navbar */
+    .navbar {
+        flex-direction : column; 
+        align-items    : flex-start;
+        padding        : 16px 20px;
+        gap            : 12px;
+    }
+
+    /* Styles des liens */
+    .nav-liens {
+        flex-direction : column;
+        gap            : 10px;
+    }
+
+    /* Styles des sections */
+    .section {
+        padding : 40px 20px;
+    }
+
+    .hero {
+        padding : 40px 20px;
+    }
+
+    /* Style du formulairer */
+    .formulaire {
+        max-width : 100%;
+    }
+
+}
